@@ -1,6 +1,6 @@
 import QtQuick
 
-// The strip of tabs at the top of the window, with a "+" button at the right end.
+// The strip of tabs at the top of the window, with a "+" button right after the last tab.
 // `model` is any list model with the roles `title` (string) and `modified` (bool): a ListModel for now,
 // the engine wrapper later. When there are more tabs than fit, the strip scrolls with the mouse wheel,
 // and it scrolls by itself to keep the current tab in view.
@@ -68,9 +68,9 @@ Rectangle {
     Flickable {
         id: strip
         anchors.left: parent.left
-        anchors.right: addButton.left
         anchors.top: parent.top
         anchors.bottom: parent.bottom
+        width: Math.min(row.width, root.width - addButton.width)   // the "+" follows the last tab until the strip is full
         contentWidth: row.width
         contentHeight: height
         flickableDirection: Flickable.HorizontalFlick
@@ -139,7 +139,7 @@ Rectangle {
     // ---- the "+" button ----
     Item {
         id: addButton
-        anchors.right: parent.right
+        anchors.left: strip.right
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         width: Theme.addTabWidth
