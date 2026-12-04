@@ -12,6 +12,7 @@ int main(int argc, char *argv[])
 {
     UpdateController::readEnvironment();
     QGuiApplication app(argc, argv);
+    QGuiApplication::setDesktopFileName(QStringLiteral("ChaoticNotepad"));     // the Wayland app ID, so docks match the window to ChaoticNotepad.desktop
     QGuiApplication::setApplicationVersion(QStringLiteral(APP_VERSION));   // the About section shows it
 
     QQmlApplicationEngine engine;
